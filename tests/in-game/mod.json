@@ -7,6 +7,6 @@
   "minimum_recomp_version": "0.1.0",
   "short_description": "Checks Linked Regions in the running game.",
   "description": "Checks Linked Regions in the running game. For its developers: it changes the save it runs on.",
-  "dependencies": ["emerald-expansion-sdk:^0.2.29", "linked-regions:^1.0.0"],
+  "dependencies": ["emerald-expansion-sdk:^0.2.30", "linked-regions:^1.1.0"],
   "enabled_by_default": true
 }

@@ -14,8 +14,11 @@ public static class StoryRegion
 /// <summary>One thing to do in a region's story, and what the game remembers once it's done.</summary>
 public sealed record StoryStep(string Text, string Until);
 
-/// <summary>What the page says about a region. <paramref name="Captain"/> is the town where the Air Boat Captain stands.</summary>
-public sealed record RegionTexts(string Name, string Town, string Captain, IReadOnlyList<StoryStep> Steps);
+/// <summary>
+/// What players read about a region. <paramref name="Captain"/> is the town where the Air Boat Captain stands, and
+/// <paramref name="StopsWait"/> is why a train can't take them to its other towns before its opening is over.
+/// </summary>
+public sealed record RegionTexts(string Name, string Town, string Captain, IReadOnlyList<string> StopsWait, IReadOnlyList<StoryStep> Steps);
 
 /// <summary>Every line players see, from texts.json.</summary>
 public sealed record StoryTexts(

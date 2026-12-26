@@ -2,6 +2,7 @@ using ADMG101.ModApi.Content;
 using EmeraldExpansion.Sdk;
 using EmeraldExpansion.Sdk.Content;
 using EmeraldExpansion.Sdk.Maps;
+using EmeraldExpansion.Sdk.Travel;
 
 namespace EmeraldExpansion.Mods.LinkedRegions.Check;
 
@@ -42,24 +43,53 @@ public sealed class CheckMod : IMod
         game.Events.ContinueGame += _ => game.RunAtFieldBoundary(first =>
         {
             CheckWidths(game, first, texts);
+            CheckStops(game, first, texts);
+            Expect(new[] { "MAP_UNION_ROOM", "MAP_UNION_ROOM_FRLG" }.All(room => game.IsNowhere(game.Ids.Maps[room])) && !game.IsNowhere(game.Ids.Maps["MAP_LITTLEROOT_TOWN"]), "a link room is in no region");
             CheckRegion(mod, game, first, texts, page);
 
             // The same again in the other region
+            game.Functions.Call(first, "SetLastHealLocationWarp", game.Named(game.Regions.Current(first) == Region.Kanto ? "HEAL_LOCATION_VIRIDIAN_CITY" : "HEAL_LOCATION_OLDALE_TOWN"));
+            var (home, homeX, homeY, wokeAt) = (game.Location.Map, game.Location.X, game.Location.Y, WakesExactlyAt(game, first));
             var (map, x, y) = game.Regions.Current(first) == Region.Kanto ? ("MAP_OLDALE_TOWN", 10, 12) : ("MAP_PALLET_TOWN", 12, 14);
             game.Maps.TeleportAtFieldBoundary(game.Ids.Maps[map], new MapArrival.Coordinates(x, y));
             game.RunAtFieldBoundary(_ => game.RunAtFieldBoundary(second =>
             {
                 Expect(game.Location.Map == game.Ids.Maps[map], $"the player reached {map}");
+                Expect(game.Regions.Current(second) == Region.Kanto ? game.Regions.IsInitialized(second, Region.Kanto)
+                    : game.Vars.Get(second, game.Vars.IdOf("VAR_LITTLEROOT_INTRO_STATE")) != 0
+                        && new[] { "FLAG_SYS_TV_HOME", "FLAG_SYS_CLOCK_SET" }.All(flag => game.Flags.Get(second, game.Flags.IdOf(flag))), "the region was set up on arrival");
+                Expect(game.Regions.RegionOf(second, WakesAt(game)) == game.Regions.Current(second), "whiting out keeps the player in the region");
                 CheckRegion(mod, game, second, texts, page);
                 CheckObedience(game, second);
-                foreach (string failure in _failures)
+                game.Maps.TeleportAtFieldBoundary(home, new MapArrival.Coordinates(homeX, homeY));
+                game.RunAtFieldBoundary(_ => game.RunAtFieldBoundary(third =>
                 {
-                    mod.Log.Error($"CHECK: {failure}");
-                }
-
-                mod.Log.Info(_failures.Count == 0 ? $"CHECK PASS: {_checks} checks" : $"CHECK FAIL: {_failures.Count} of {_checks}");
+                    Expect(game.Location.Map == home && WakesExactlyAt(game, third) == wokeAt, "going home brings back the place to wake there");
+                    Report(mod);
+                }));
             }));
         });
+    }
+
+    private void Report(Mod mod)
+    {
+        foreach (string failure in _failures)
+        {
+            mod.Log.Error($"CHECK: {failure}");
+        }
+
+        mod.Log.Info(_failures.Count == 0 ? $"CHECK PASS: {_checks} checks" : $"CHECK FAIL: {_failures.Count} of {_checks}");
+    }
+
+    private static uint LastRested(ExpansionGame game) => game.Layout.Access("SaveBlock1", "lastHealLocation").AddressIn(game.SaveBlocks.SaveBlock1);
+
+    private static MapId WakesAt(ExpansionGame game) => new(game.Layout.Access("WarpData", "mapId").ReadUInt(LastRested(game)));
+
+    private static string WakesExactlyAt(ExpansionGame game, GuestContext context)
+    {
+        byte[] place = new byte[game.Layout.Struct("WarpData").Size];
+        context.ReadBytes(LastRested(game), place);
+        return Convert.ToHexString(place);
     }
 
     private void CheckRegion(Mod mod, ExpansionGame game, GuestContext context, StoryTexts texts, StoryPage page)
@@ -95,7 +125,7 @@ public sealed class CheckMod : IMod
         var names = texts.Regions.Values;
         IEnumerable<string> Filled(string text) =>
             names.Select(r => text.Replace("{REGION}", r.Name).Replace("{TOWN}", r.Town).Replace("{CITY}", r.Captain)).Distinct();
-        var boxes = names.SelectMany(r => r.Steps.Select(s => s.Text)).Concat(texts.Start.Values).Append(texts.Question)
+        var boxes = names.SelectMany(r => r.Steps.Select(s => s.Text).Concat(r.StopsWait)).Concat(texts.Start.Values).Append(texts.Question)
             .Concat(new[] { texts.ToBegin, texts.ChallengeFirst, texts.ChallengeLater, texts.Complete, texts.MartClosed }.SelectMany(Filled));
         foreach (string box in boxes)
         {
@@ -117,6 +147,26 @@ public sealed class CheckMod : IMod
         foreach (string value in new[] { texts.NotStarted, texts.OneBadge, texts.Badges.Replace("{COUNT}", "8"), texts.Champion })
         {
             Expect(Width(value) <= ValueWidth, $"too long: {value}");
+        }
+    }
+
+    private void CheckStops(ExpansionGame game, GuestContext context, StoryTexts texts)
+    {
+        string? Ask(string map) => game.TravelRules.Check(context, game.Ids.Maps[map], TravelWay.Other);
+        foreach (var (region, pokedex, firstTown, laterTown) in new[]
+        {
+            (StoryRegion.Hoenn, "FLAG_SYS_POKEDEX_GET", "MAP_LITTLEROOT_TOWN", "MAP_RUSTBORO_CITY"),
+            (StoryRegion.Kanto, "ADMG_KANTO_FLAG_SYS_POKEDEX_GET", "MAP_PALLET_TOWN", "MAP_VERMILION_CITY"),
+        })
+        {
+            Set(game, context, pokedex, false);
+            Expect(Ask(firstTown) is null, $"a train goes to {firstTown} at once");
+            Expect(Ask(laterTown) == string.Join("\\p", texts.Regions[region].StopsWait), $"a train to {laterTown} waits for the Pokédex");
+            s_stage = ChallengeStage.LaterRegion;
+            Expect(Ask(laterTown) is null, $"a challenge's own mod decides about {laterTown}");
+            s_stage = ChallengeStage.None;
+            Set(game, context, pokedex, true);
+            Expect(Ask(laterTown) is null, $"a train goes to {laterTown} after the Pokédex");
         }
     }
 

@@ -86,6 +86,17 @@ public sealed class LinkedRegionsTests
     public void AChampionIsTold() =>
         Assert.Equal("HOENN's story is complete.\\nYou're its CHAMPION!", Progress(StoryRegion.Hoenn, champion: true).Detail(Texts, ChallengeStage.None, StoryRegion.Kanto));
 
+    [Theory]
+    [InlineData(StoryRegion.Hoenn, "PROF. BIRCH")]
+    [InlineData(StoryRegion.Kanto, "PROF. OAK")]
+    public void AStopThatWaitsNamesTheProfessorAndTheTown(string region, string professor)
+    {
+        var texts = Texts.Regions[region];
+        string line = string.Join(' ', texts.StopsWait).Replace("\\n", " ", StringComparison.Ordinal);
+        Assert.Contains(professor, line, StringComparison.Ordinal);
+        Assert.Contains(texts.Town, line, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void AMissingTextIsRefused() => Assert.Throws<JsonException>(() => StoryTexts.Load("{\"question\": \"?\"}"u8.ToArray()));
 

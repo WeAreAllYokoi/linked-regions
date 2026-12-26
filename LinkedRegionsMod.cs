@@ -30,6 +30,10 @@ public sealed class LinkedRegionsMod : IMod
         Obedience.SetUp(game);
         new StoryPage(game, texts, challenge).SetUp();
         KeepKantosOpeningInOrder(game, texts.MartClosed);
+        new Openings(game, texts, challenge).SetUp(settings.StopsWait);
+        FirstArrival.SetUp(game);
+        StarterNames.SetUp(game);
+        new WakingPlaces(game).SetUp();
     }
 
     private void SetUpStart(ExpansionGame game, StartingRegions starts, StoryTexts texts)

@@ -18,6 +18,10 @@ SDK's [Several regions](https://github.com/WeAreAllYokoi/eesdk/blob/main/wiki/Se
   Emerald clears the flag for its Space Center scene once your rival has phoned about it.
 - **Keep a story in order.** `LinkedRegionsMod.cs` closes Viridian City's Mart until Professor Oak has given the
   player a Pokémon. Its clerk hands over Oak's Parcel to anyone who walks in, and that would skip the choice.
+- **Bring a player into a story that began without them.** `Openings.cs` ends early trips in the region's first town.
+  `FirstArrival.cs` sets a region up when its first map loads after a warp: Hoenn's new game does it in the moving
+  truck, which a visitor never sees. `StarterNames.cs` has a professor's scene name the Pokémon he gives, not the first
+  one in the party. `WakingPlaces.cs` keeps a place to wake for each region.
 - **Hear from another mod.** `ChallengePlayers.cs` lets a challenge mod say which players it covers, without either
   mod needing the other.
 
@@ -26,6 +30,12 @@ SDK's [Several regions](https://github.com/WeAreAllYokoi/eesdk/blob/main/wiki/Se
 **The start.** On a cluster with a server for each region, the server a player joins decides: a new character on the
 Kanto server begins in Kanto. A server that runs both regions asks after NEW GAME, and so does a game without a server.
 Hoenn begins in the moving truck, and Kanto in the player's room in Pallet Town.
+
+**Going to the other region.** Until Professor Birch or Oak has given the player a Pokédex, a Captain's trip there ends
+in Littleroot Town or Pallet Town, so its story begins where it should. A mod's own train or bus that asks stops only
+there, and the conductor says so. In Littleroot Town the player has moved in already and goes next door to meet their
+rival. The professors give a starter as always, which goes to the PC when the party is full. A player who whites out
+wakes in the region they're in: where they last rested there, or in its first town.
 
 **Trainers.** A region played on its own is exactly as it was written. Badges from the other region raise its trainers,
 so the next Gym Leader's best Pokémon is at least at the level for the player's total:
@@ -56,8 +66,20 @@ They're in `settings/linked-regions.ini` in the game server's folder, once the s
 | `trainers-rise-with-badges` | `yes` | `no` leaves every trainer as written |
 | `gym-levels` | `15, 20, 24, 29, …` | The least level for the next Gym Leader's best Pokémon, by total badges, from none up |
 | `levels-for-each-league` | `6` | Added for each League won in another region |
+| `stops-wait-for-the-opening` | `yes` | `no` lets trips end anywhere in a region before its Pokédex |
 
 If several servers share a save store, use the same settings on all of them.
+
+## For a mod with its own way to travel
+
+A train, a bus or anything else with stops of its own asks before it leaves. The answer is null when the player may go,
+or what to tell them:
+
+```csharp
+string? refusal = game.TravelRules.Check(context, map, TravelWay.Other);
+```
+
+This mod's rule and a challenge mod's both answer there, so the train needs to know about neither.
 
 ## For a challenge mod
 
@@ -84,9 +106,10 @@ To package the mod, put `mod.json`, `texts.json`, `kanto-teams.party` and `bin\R
 the root of a zip, and put the zip in the game server's `mods` folder.
 
 `tests/in-game` is a second mod that checks this one in the running game: that each step of a story leads to the next,
-that every line fits its box, every Gym Leader's team in both orders, and obedience. It sets each step's flag itself, so
-it can't tell whether the game sets that flag at the right moment. Check a new step in the game's scripts. Package it
-with its own `mod.json` and `texts.json`, load a save you can lose, and look for `CHECK PASS` in the log.
+that every line fits its box, that a train's stops wait, every Gym Leader's team in both orders, and obedience. It sets
+each step's flag itself, so it can't tell whether the game sets that flag at the right moment. Check a new step in the
+game's scripts. Package it with its own `mod.json` and `texts.json`, load a save you can lose, and look for `CHECK PASS`
+in the log.
 
 ## Credits
 

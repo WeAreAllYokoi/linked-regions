@@ -2,12 +2,12 @@
   "id": "linked-regions",
   "game_id": "emerald-expansion",
   "display_name": "Linked Regions",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "authors": ["WeAreAllYokoi"],
   "minimum_recomp_version": "0.1.0",
   "short_description": "Begin in Hoenn or Kanto, and play both with one team.",
   "description": "A new game begins in the region of the server a player joins, or in the one they choose. Trainers rise with the badges a player holds in both regions together, Gym Leaders bring stronger teams, and a STORY page in the Start menu says what to do next in each region.",
-  "dependencies": ["emerald-expansion-sdk:^0.2.29"],
+  "dependencies": ["emerald-expansion-sdk:^0.2.30"],
   "enabled_by_default": true,
   "config_schema": {
     "options": [
@@ -42,6 +42,14 @@
         "step": 1,
         "default": 6,
         "description": "Added to those levels for each League the player has won in another region."
+      },
+      {
+        "id": "stops-wait-for-the-opening",
+        "name": "Stops wait for the opening",
+        "type": "Enum",
+        "options": ["yes", "no"],
+        "default": "yes",
+        "description": "Whether trips to a region end in its first town until its professor has given the player a Pokédex."
       }
     ]
   }

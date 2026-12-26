@@ -21,6 +21,10 @@
       "name": "HOENN",
       "town": "LITTLEROOT TOWN",
       "captain": "LILYCOVE CITY",
+      "stopsWait": [
+        "See PROF. BIRCH in LITTLEROOT TOWN\\nfirst.",
+        "Once you have his POKéDEX, I can take\\nyou all over HOENN."
+      ],
       "steps": [
         { "text": "Find PROF. BIRCH on ROUTE 101, north\\nof LITTLEROOT TOWN.", "until": "FLAG_RESCUED_BIRCH" },
         { "text": "Battle your rival on ROUTE 103, then\\ngo back to PROF. BIRCH.", "until": "FLAG_SYS_POKEDEX_GET" },
@@ -55,6 +59,10 @@
       "name": "KANTO",
       "town": "PALLET TOWN",
       "captain": "VERMILION CITY",
+      "stopsWait": [
+        "See PROF. OAK in PALLET TOWN first.",
+        "Once you have his POKéDEX, I can take\\nyou all over KANTO."
+      ],
       "steps": [
         { "text": "Walk north out of PALLET TOWN.", "until": "ADMG_KANTO_VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB >= 1" },
         { "text": "Choose a POKéMON at PROF. OAK's lab\\nin PALLET TOWN.", "until": "ADMG_KANTO_FLAG_SYS_POKEMON_GET" },

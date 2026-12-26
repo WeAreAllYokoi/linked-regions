@@ -3,7 +3,7 @@ using System.Globalization;
 namespace EmeraldExpansion.Mods.LinkedRegions;
 
 /// <summary>What the server's owner chose.</summary>
-public sealed record LinkedRegionsSettings(IReadOnlyList<string> StartingRegions, bool TrainersRise, IReadOnlyList<int> GymLevels, int LevelsPerLeague)
+public sealed record LinkedRegionsSettings(IReadOnlyList<string> StartingRegions, bool TrainersRise, IReadOnlyList<int> GymLevels, int LevelsPerLeague, bool StopsWait)
 {
     private const int MaxLevel = 100;
 
@@ -11,7 +11,8 @@ public sealed record LinkedRegionsSettings(IReadOnlyList<string> StartingRegions
         ReadRegions(settings.GetString("starting-regions")),
         settings.GetEnum("trainers-rise-with-badges") == 0,
         ReadLevels(settings.GetString("gym-levels")),
-        (int)settings.GetNumber("levels-for-each-league"));
+        (int)settings.GetNumber("levels-for-each-league"),
+        settings.GetEnum("stops-wait-for-the-opening") == 0);
 
     /// <summary>Reads a list of regions, in the order the question shows them.</summary>
     /// <exception cref="FormatException">The list is empty or names a region this mod doesn't have.</exception>
