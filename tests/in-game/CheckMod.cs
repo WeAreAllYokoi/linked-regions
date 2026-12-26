@@ -55,9 +55,10 @@ public sealed class CheckMod : IMod
             game.RunAtFieldBoundary(_ => game.RunAtFieldBoundary(second =>
             {
                 Expect(game.Location.Map == game.Ids.Maps[map], $"the player reached {map}");
+                Expect(game.Flags.Get(second, game.Flags.IdOf("FLAG_SYS_CLOCK_SET")), "the clock runs");
                 Expect(game.Regions.Current(second) == Region.Kanto ? game.Regions.IsInitialized(second, Region.Kanto)
                     : game.Vars.Get(second, game.Vars.IdOf("VAR_LITTLEROOT_INTRO_STATE")) != 0
-                        && new[] { "FLAG_SYS_TV_HOME", "FLAG_SYS_CLOCK_SET" }.All(flag => game.Flags.Get(second, game.Flags.IdOf(flag))), "the region was set up on arrival");
+                        && game.Flags.Get(second, game.Flags.IdOf("FLAG_SYS_TV_HOME")), "the region was set up on arrival");
                 Expect(game.Regions.RegionOf(second, WakesAt(game)) == game.Regions.Current(second), "whiting out keeps the player in the region");
                 CheckRegion(mod, game, second, texts, page);
                 CheckObedience(game, second);
@@ -125,7 +126,7 @@ public sealed class CheckMod : IMod
         var names = texts.Regions.Values;
         IEnumerable<string> Filled(string text) =>
             names.Select(r => text.Replace("{REGION}", r.Name).Replace("{TOWN}", r.Town).Replace("{CITY}", r.Captain)).Distinct();
-        var boxes = names.SelectMany(r => r.Steps.Select(s => s.Text).Concat(r.StopsWait)).Concat(texts.Start.Values).Append(texts.Question)
+        var boxes = names.SelectMany(r => r.Steps.Select(s => s.Text).Concat(r.StopsWait)).Concat(texts.Start.Values.Select(start => start.Text)).Append(texts.Question)
             .Concat(new[] { texts.ToBegin, texts.ChallengeFirst, texts.ChallengeLater, texts.Complete, texts.MartClosed }.SelectMany(Filled));
         foreach (string box in boxes)
         {
@@ -134,12 +135,12 @@ public sealed class CheckMod : IMod
             Expect(lines.Length <= 2 && lines.All(line => Width(line) <= LineWidth), $"too long ({string.Join("/", lines.Select(Width))}): {box}");
         }
 
-        foreach (string line in new[] { texts.KantoBirchYou, texts.KantoBirchReady }.SelectMany(speech => speech.Split(["\\n", "\\l", "\\p"], StringSplitOptions.None)))
+        foreach (string line in new[] { texts.BirchYou, texts.BirchReady }.SelectMany(speech => speech.Split(["\\n", "\\l", "\\p"], StringSplitOptions.None)))
         {
             Expect(Width(line) <= LineWidth, $"too long: {line}");
         }
 
-        foreach (string name in names.Select(r => r.Name).Append(texts.Menu))
+        foreach (string name in names.Select(r => r.Name).Concat(texts.Start.Values.Select(start => start.Name)).Append(texts.Menu))
         {
             Expect(Width(name) <= NameWidth, $"too long: {name}");
         }
@@ -199,24 +200,24 @@ public sealed class CheckMod : IMod
 
         bool inKanto = game.Regions.Current(context) == Region.Kanto;
         Clear();
-        for (int region = 0; region < StoryRegion.All.Count; region++)
+        for (int region = 0; region < StoryRegion.OnThePage.Count; region++)
         {
-            var steps = texts.Regions[StoryRegion.All[region]].Steps;
+            var steps = texts.Regions[StoryRegion.OnThePage[region]].Steps;
             Clear();
-            Expect(page.Menu(context).Rows[region].Value == (region == (inKanto ? 1 : 0) ? "0 BADGES" : texts.NotStarted), $"{StoryRegion.All[region]} at the start");
+            Expect(page.Menu(context).Rows[region].Value == (region == (inKanto ? 1 : 0) ? "0 BADGES" : texts.NotStarted), $"{StoryRegion.OnThePage[region]} at the start");
             Expect(page.Menu(context).Initial == (inKanto ? 1 : 0), "the cursor's row");
             for (int step = 0; step < steps.Count; step++)
             {
                 // Before its first step, a region the player isn't in says how to get there instead
                 string expected = step > 0 || region == (inKanto ? 1 : 0) ? steps[step].Text
-                    : texts.ToBegin.Replace("{TOWN}", texts.Regions[StoryRegion.All[region]].Town);
+                    : texts.ToBegin.Replace("{TOWN}", texts.Regions[StoryRegion.OnThePage[region]].Town);
                 string shown = page.Menu(context).Rows[region].Detail;
-                Expect(shown == expected, $"{StoryRegion.All[region]} step {step + 1} shows \"{shown}\"");
+                Expect(shown == expected, $"{StoryRegion.OnThePage[region]} step {step + 1} shows \"{shown}\"");
 
                 Set(game, context, steps[step].Until, true);
             }
 
-            Expect(page.Menu(context).Rows[region].Value == texts.Champion, $"{StoryRegion.All[region]} won");
+            Expect(page.Menu(context).Rows[region].Value == texts.Champion, $"{StoryRegion.OnThePage[region]} won");
         }
 
         Clear();

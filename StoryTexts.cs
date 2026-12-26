@@ -7,9 +7,15 @@ public static class StoryRegion
 {
     public const string Hoenn = "hoenn";
     public const string Kanto = "kanto";
+    public const string Johto = "johto";
 
-    public static IReadOnlyList<string> All { get; } = [Hoenn, Kanto];
+    public static IReadOnlyList<string> All { get; } = [Hoenn, Kanto, Johto];
+
+    /// <summary>The ones the STORY page covers.</summary>
+    public static IReadOnlyList<string> OnThePage { get; } = [Hoenn, Kanto];
 }
+
+public sealed record StartText(string Name, string Text);
 
 /// <summary>One thing to do in a region's story, and what the game remembers once it's done.</summary>
 public sealed record StoryStep(string Text, string Until);
@@ -23,9 +29,9 @@ public sealed record RegionTexts(string Name, string Town, string Captain, IRead
 /// <summary>Every line players see, from texts.json.</summary>
 public sealed record StoryTexts(
     string Question,
-    IReadOnlyDictionary<string, string> Start,
-    string KantoBirchYou,
-    string KantoBirchReady,
+    IReadOnlyDictionary<string, StartText> Start,
+    string BirchYou,
+    string BirchReady,
     string MartClosed,
     string Menu,
     string NotStarted,

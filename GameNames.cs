@@ -11,6 +11,9 @@ internal static class GameNames
         ? (uint)value
         : throw new InvalidOperationException($"This build has no {name}.");
 
+    /// <summary>Whether the build has that constant.</summary>
+    public static bool Has(this ExpansionGame game, string name) => game.Layout.Descriptor.TryGetNamedValue(name, out _);
+
     /// <summary>Whether a map is no place in particular, such as a link room or a ship. The game counts those as Hoenn's.</summary>
     public static bool IsNowhere(this ExpansionGame game, MapId map)
     {

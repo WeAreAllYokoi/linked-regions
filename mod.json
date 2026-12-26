@@ -2,11 +2,11 @@
   "id": "linked-regions",
   "game_id": "emerald-expansion",
   "display_name": "Linked Regions",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "authors": ["WeAreAllYokoi"],
   "minimum_recomp_version": "0.1.0",
-  "short_description": "Begin in Hoenn or Kanto, and play both with one team.",
-  "description": "A new game begins in the region of the server a player joins, or in the one they choose. Trainers rise with the badges a player holds in both regions together, Gym Leaders bring stronger teams, and a STORY page in the Start menu says what to do next in each region.",
+  "short_description": "A new character begins in the region of the server you join.",
+  "description": "A new character begins in Hoenn, Kanto or Johto, depending on the server you join. Badges you win in Hoenn or Kanto make trainers in the other region stronger.",
   "dependencies": ["emerald-expansion-sdk:^0.2.30"],
   "enabled_by_default": true,
   "config_schema": {
@@ -15,8 +15,8 @@
         "id": "starting-regions",
         "name": "Starting regions",
         "type": "String",
-        "default": "Hoenn, Kanto",
-        "description": "The regions a new game can begin in: Hoenn, Kanto or both. A server that runs one of them begins its new games there, and players are asked only where several are left."
+        "default": "Hoenn, Kanto, Johto",
+        "description": "The regions a new game can begin in: any of Hoenn, Kanto and Johto. A server that runs one of them begins its new games there, and players are asked only where several are left. Johto is offered by a server that runs it, or when it's the only one here. If none of your servers runs Johto, take it out of this list: a server that lists its regions can't tell that no other has it, and would offer it."
       },
       {
         "id": "trainers-rise-with-badges",
@@ -24,7 +24,7 @@
         "type": "Enum",
         "options": ["yes", "no"],
         "default": "yes",
-        "description": "Whether trainers rise with the badges a player holds in every region together. Badges from one region only leave that region as it was written."
+        "description": "Whether trainers in Hoenn and Kanto rise with the badges a player holds in both together. Badges from one region only leave that region as it was written."
       },
       {
         "id": "gym-levels",
@@ -50,6 +50,14 @@
         "options": ["yes", "no"],
         "default": "yes",
         "description": "Whether trips to a region end in its first town until its professor has given the player a Pokédex."
+      },
+      {
+        "id": "story-page",
+        "name": "STORY page",
+        "type": "Enum",
+        "options": ["yes", "no"],
+        "default": "yes",
+        "description": "Whether the Start menu has a STORY page, which says what to do next in Hoenn and Kanto. It sends players to the subway, so turn it off on servers without one."
       }
     ]
   }

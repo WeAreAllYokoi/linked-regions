@@ -1,7 +1,8 @@
 # Linked Regions
 
 Joins Hoenn's and Kanto's stories in one game of Pokémon Emerald Expansion, on ADMG-101. A new game begins in either
-region, the same team plays both, and trainers rise with the badges a player has won so far, wherever they won them.
+region, or in Johto. The same team plays both stories, and trainers rise with the badges a player has won so far,
+wherever they won them.
 
 ## What it shows
 
@@ -9,8 +10,8 @@ This is a working example for romhackers: a game with more than one region, or w
 SDK's [Several regions](https://github.com/WeAreAllYokoi/eesdk/blob/main/wiki/Several-regions.md) guide.
 
 - **Begin a new game somewhere else.** `LinkedRegionsMod.cs` begins it in the right region, asks a question before
-  Professor Birch speaks when there is a choice, and takes the lines about Littleroot Town out of his speech for a
-  Kanto start. `StartingRegions.cs` finds out which regions the game server runs.
+  Professor Birch speaks when there is a choice, and takes the lines about Littleroot Town out of his speech for a start
+  in Kanto or Johto. `StartingRegions.cs` finds out which regions the game server runs.
 - **Raise trainers by total badges.** `BadgeLevels.cs` has the rules, and gives Gym Leaders stronger teams, written as
   text in `kanto-teams.party`.
 - **Tell players what's next.** `StoryPage.cs` adds a page to the Start menu. Its steps are in `texts.json`, each with
@@ -29,7 +30,10 @@ SDK's [Several regions](https://github.com/WeAreAllYokoi/eesdk/blob/main/wiki/Se
 
 **The start.** On a cluster with a server for each region, the server a player joins decides: a new character on the
 Kanto server begins in Kanto. A server that runs both regions asks after NEW GAME, and so does a game without a server.
-Hoenn begins in the moving truck, and Kanto in the player's room in Pallet Town.
+Hoenn begins in the moving truck, Kanto in the player's room in Pallet Town, and Johto in their room in New Bark Town.
+Johto needs a build that has it. Its story isn't complete, so the question offers it only on a server that runs Johto.
+If none of your servers runs Johto, take it out of `starting-regions`: a server can't tell that no other has it, and
+would offer it. The STORY page, the trainers' levels and obedience leave Johto out.
 
 **Going to the other region.** Until Professor Birch or Oak has given the player a Pokédex, a Captain's trip there ends
 in Littleroot Town or Pallet Town, so its story begins where it should. A mod's own train or bus that asks stops only
@@ -54,7 +58,8 @@ do too.
 
 **Obedience** counts the badges of both regions. The game itself counts only Hoenn's.
 
-**The STORY page** in the Start menu lists each region with the player's badges there, and says what to do next.
+**The STORY page** in the Start menu lists Hoenn and Kanto with the player's badges there, and says what to do next. It
+sends players to the subway, so a server without one turns the page off with `story-page`.
 
 ## Settings
 
@@ -62,11 +67,12 @@ They're in `settings/linked-regions.ini` in the game server's folder, once the s
 
 | Option (`id`) | Default | What it does |
 |---|---|---|
-| `starting-regions` | `Hoenn, Kanto` | The regions a new game can begin in. The server's own, from `Servers and their worlds` in `global.ini`, comes first |
+| `starting-regions` | `Hoenn, Kanto, Johto` | The regions a new game can begin in. The server's own, from `Servers and their worlds` in `global.ini`, comes first |
 | `trainers-rise-with-badges` | `yes` | `no` leaves every trainer as written |
 | `gym-levels` | `15, 20, 24, 29, …` | The least level for the next Gym Leader's best Pokémon, by total badges, from none up |
 | `levels-for-each-league` | `6` | Added for each League won in another region |
 | `stops-wait-for-the-opening` | `yes` | `no` lets trips end anywhere in a region before its Pokédex |
+| `story-page` | `yes` | `no` leaves the STORY page out of the Start menu |
 
 If several servers share a save store, use the same settings on all of them.
 

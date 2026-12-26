@@ -14,12 +14,13 @@ public sealed class LinkedRegionsTests
     [InlineData("Hoenn, Kanto", new[] { "hoenn", "kanto" })]
     [InlineData(" kanto,HOENN ", new[] { "hoenn", "kanto" })]
     [InlineData("Kanto", new[] { "kanto" })]
+    [InlineData("Johto, Hoenn", new[] { "hoenn", "johto" })]
     public void StartingRegionsAreReadInTheQuestionsOrder(string text, string[] expected) => Assert.Equal(expected, LinkedRegionsSettings.ReadRegions(text));
 
     [Theory]
     [InlineData("")]
     [InlineData(" , ")]
-    [InlineData("Hoenn, Johto")]
+    [InlineData("Hoenn, Sinnoh")]
     public void StartingRegionsThatCannotBeAreRefused(string text) => Assert.Throws<FormatException>(() => LinkedRegionsSettings.ReadRegions(text));
 
     [Theory]
@@ -31,6 +32,38 @@ public sealed class LinkedRegionsTests
     [InlineData("kanto", "hoenn,kanto", "kanto")]
     public void NewGamesBeginInTheServersRegion(string allowed, string here, string expected) =>
         Assert.Equal(expected.Split(','), StartingRegions.Pick(allowed.Split(','), region => here.Split(',').Contains(region)));
+
+    [Theory]
+    [InlineData("hoenn,kanto,johto", "hoenn,kanto,johto", false, "hoenn,kanto")] // no server, or another server has Johto
+    [InlineData("hoenn,kanto,johto", "hoenn,kanto,johto", true, "hoenn,kanto,johto")]
+    [InlineData("hoenn,kanto,johto", "hoenn,kanto", true, "hoenn,kanto")] // a build without Johto
+    [InlineData("johto", "hoenn,kanto,johto", false, "johto")]
+    [InlineData("johto", "hoenn,kanto", true, "hoenn")]
+    public void JohtoIsOfferedByAServerThatRunsItOrWhenItIsTheOnlyOne(string allowed, string inGame, bool runsJohto, string expected) =>
+        Assert.Equal(expected.Split(','), StartingRegions.Offer(allowed.Split(','), region => inGame.Split(',').Contains(region), runsJohto));
+
+    [Fact]
+    public void ANewGameInHoennBeginsWhereTheGameBeginsIt()
+    {
+        var homes = new Dictionary<string, int> { [StoryRegion.Kanto] = 6 };
+        Assert.Equal(6, StartingRegions.SpotIn(homes, StoryRegion.Kanto));
+        Assert.Null(StartingRegions.SpotIn(homes, StoryRegion.Hoenn));
+    }
+
+    [Fact]
+    public void SomeoneInJohtoHasStartedNeitherRegionOnThePage()
+    {
+        Assert.Equal("NOT STARTED", Progress(StoryRegion.Hoenn).Value(Texts));
+        Assert.Equal("Take the SUBWAY from any town to\\nLITTLEROOT TOWN to begin.", Progress(StoryRegion.Hoenn).Detail(Texts, ChallengeStage.None, StoryRegion.Johto));
+        Assert.Equal("Become the CHAMPION of JOHTO before\\nyou start another region.", Progress(StoryRegion.Kanto).Detail(Texts, ChallengeStage.FirstRegion, StoryRegion.Johto));
+    }
+
+    [Fact]
+    public void EveryRegionHasItsText()
+    {
+        Assert.Equal(StoryRegion.All, Texts.Start.Keys);
+        Assert.Equal(StoryRegion.OnThePage, Texts.Regions.Keys);
+    }
 
     [Fact]
     public void GymLevelsAreRead() => Assert.Equal([15, 20, 100], LinkedRegionsSettings.ReadLevels("15, 20,100"));

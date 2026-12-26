@@ -7,8 +7,8 @@ using EmeraldExpansion.Sdk.Travel;
 namespace EmeraldExpansion.Mods.LinkedRegions;
 
 /// <summary>
-/// Joins Hoenn's and Kanto's stories in one game: a new game begins in either, trainers rise with the badges of both, and a STORY
-/// page says what to do next in each.
+/// Joins the stories of several regions in one game: a new game begins in Hoenn, Kanto or Johto, trainers in Hoenn and Kanto rise
+/// with the badges of both, and a STORY page says what to do next in those two.
 /// </summary>
 public sealed class LinkedRegionsMod : IMod
 {
@@ -23,12 +23,17 @@ public sealed class LinkedRegionsMod : IMod
         var game = ExpansionSdk.Attach(mod);
         var challenge = new ChallengePlayers(mod);
 
-        var starts = new StartingRegions(settings.StartingRegions);
+        var homes = Homes(game);
+        var starts = new StartingRegions(settings.StartingRegions, region => region == StoryRegion.Hoenn || homes.ContainsKey(region));
         mod.Provide<IServerTravelUser>(starts);
-        SetUpStart(game, starts, texts);
+        SetUpStart(game, starts, homes, texts);
         BadgeLevels.SetUp(mod, game, settings, challenge);
         Obedience.SetUp(game);
-        new StoryPage(game, texts, challenge).SetUp();
+        if (settings.StoryPage)
+        {
+            new StoryPage(game, texts, challenge).SetUp();
+        }
+
         KeepKantosOpeningInOrder(game, texts.MartClosed);
         new Openings(game, texts, challenge).SetUp(settings.StopsWait);
         FirstArrival.SetUp(game);
@@ -36,10 +41,17 @@ public sealed class LinkedRegionsMod : IMod
         new WakingPlaces(game).SetUp();
     }
 
-    private void SetUpStart(ExpansionGame game, StartingRegions starts, StoryTexts texts)
+    // The player's own room in each region that this build has. Hoenn isn't here, because its new game begins in the moving truck
+    private static Dictionary<string, TravelSpot> Homes(ExpansionGame game) => new (string Region, string Map, int X, int Y)[]
+    {
+        (StoryRegion.Kanto, "MAP_PALLET_TOWN_PLAYERS_HOUSE_2F", 6, 6),
+        (StoryRegion.Johto, "MAP_NEW_BARK_TOWN_PLAYERS_HOUSE_2F_HNS", 4, 4),
+    }.Where(home => game.Ids.Maps.TryGetValue(home.Map, out _)).ToDictionary(home => home.Region, home => new TravelSpot(ContentRef.Base(home.Map), home.X, home.Y));
+
+    private void SetUpStart(ExpansionGame game, StartingRegions starts, Dictionary<string, TravelSpot> homes, StoryTexts texts)
     {
         StrongBox<string> Begins() => _begins.GetValue(Guest.Machine.Current, _ => new StrongBox<string>(StoryRegion.Hoenn));
-        bool BeginsInKanto() => Begins().Value == StoryRegion.Kanto;
+        TravelSpot? Home() => Begins().Value is { } region ? StartingRegions.SpotIn(homes, region) : null;
 
         game.NewGameStart.Ask(_ =>
         {
@@ -47,16 +59,15 @@ public sealed class LinkedRegionsMod : IMod
             Begins().Value = regions[0];
             return regions.Count == 1 ? null : new NewGameChoice(
                 texts.Question,
-                [.. regions.Select(region => new DetailRow(texts.Regions[region].Name, texts.Start[region]))],
+                [.. regions.Select(region => new DetailRow(texts.Start[region].Name, texts.Start[region].Text))],
                 (_, row) => Begins().Value = regions[row]);
         });
 
-        var home = new TravelSpot(ContentRef.Base("MAP_PALLET_TOWN_PLAYERS_HOUSE_2F"), 6, 6);
-        game.NewGameStart.BeginAt(_ => BeginsInKanto() ? home : null);
+        game.NewGameStart.BeginAt(_ => Home());
 
         // Professor Birch greets every new player, so what he says about Littleroot Town goes
-        game.Lines.Change("gText_Birch_YourePlayer", _ => BeginsInKanto() ? texts.KantoBirchYou : null);
-        game.Lines.Change("gText_Birch_AreYouReady", _ => BeginsInKanto() ? texts.KantoBirchReady : null);
+        game.Lines.Change("gText_Birch_YourePlayer", _ => Home() is null ? null : texts.BirchYou);
+        game.Lines.Change("gText_Birch_AreYouReady", _ => Home() is null ? null : texts.BirchReady);
     }
 
     // Viridian City's Mart hands over Oak's Parcel to anyone who walks in. A player who comes from another region before Professor

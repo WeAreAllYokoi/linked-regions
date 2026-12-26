@@ -3,7 +3,8 @@ using System.Globalization;
 namespace EmeraldExpansion.Mods.LinkedRegions;
 
 /// <summary>What the server's owner chose.</summary>
-public sealed record LinkedRegionsSettings(IReadOnlyList<string> StartingRegions, bool TrainersRise, IReadOnlyList<int> GymLevels, int LevelsPerLeague, bool StopsWait)
+public sealed record LinkedRegionsSettings(
+    IReadOnlyList<string> StartingRegions, bool TrainersRise, IReadOnlyList<int> GymLevels, int LevelsPerLeague, bool StopsWait, bool StoryPage)
 {
     private const int MaxLevel = 100;
 
@@ -12,7 +13,8 @@ public sealed record LinkedRegionsSettings(IReadOnlyList<string> StartingRegions
         settings.GetEnum("trainers-rise-with-badges") == 0,
         ReadLevels(settings.GetString("gym-levels")),
         (int)settings.GetNumber("levels-for-each-league"),
-        settings.GetEnum("stops-wait-for-the-opening") == 0);
+        settings.GetEnum("stops-wait-for-the-opening") == 0,
+        settings.GetEnum("story-page") == 0);
 
     /// <summary>Reads a list of regions, in the order the question shows them.</summary>
     /// <exception cref="FormatException">The list is empty or names a region this mod doesn't have.</exception>
@@ -21,12 +23,12 @@ public sealed record LinkedRegionsSettings(IReadOnlyList<string> StartingRegions
         string[] named = Split(text);
         if (named.Length == 0)
         {
-            throw new FormatException("Starting regions is empty. Write Hoenn, Kanto or both.");
+            throw new FormatException("Starting regions is empty. Write one or more of Hoenn, Kanto and Johto.");
         }
 
         if (named.FirstOrDefault(name => !StoryRegion.All.Contains(name, StringComparer.OrdinalIgnoreCase)) is { } unknown)
         {
-            throw new FormatException($"Starting regions has \"{unknown}\". Write Hoenn, Kanto or both, with a comma between them.");
+            throw new FormatException($"Starting regions has \"{unknown}\". Write one or more of Hoenn, Kanto and Johto, with commas between them.");
         }
 
         return [.. StoryRegion.All.Where(region => named.Contains(region, StringComparer.OrdinalIgnoreCase))];

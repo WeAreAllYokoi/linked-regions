@@ -8,11 +8,12 @@ namespace EmeraldExpansion.Mods.LinkedRegions;
 /// </summary>
 internal sealed class WakingPlaces(ExpansionGame game)
 {
-    private readonly IReadOnlyDictionary<Region, (uint Boy, uint Girl)> _firstPlaces = new Dictionary<Region, (uint Boy, uint Girl)>
+    private readonly IReadOnlyDictionary<Region, (uint Boy, uint Girl)> _firstPlaces = new (Region Region, string Boy, string Girl)[]
     {
-        [Region.Hoenn] = (game.Named("HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F"), game.Named("HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F")),
-        [Region.Kanto] = (game.Named("HEAL_LOCATION_PALLET_TOWN"), game.Named("HEAL_LOCATION_PALLET_TOWN")),
-    };
+        (Region.Hoenn, "HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F", "HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F"),
+        (Region.Kanto, "HEAL_LOCATION_PALLET_TOWN", "HEAL_LOCATION_PALLET_TOWN"),
+        (Region.Johto, "HEAL_LOCATION_NEW_BARK_TOWN_HNS", "HEAL_LOCATION_NEW_BARK_TOWN_HNS"),
+    }.Where(place => game.Has(place.Boy)).ToDictionary(place => place.Region, place => (game.Named(place.Boy), game.Named(place.Girl)));
 
     public void SetUp()
     {

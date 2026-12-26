@@ -5,7 +5,7 @@ namespace EmeraldExpansion.Mods.LinkedRegions;
 /// <summary>
 /// Sets a region up when the first of its maps loads after a warp: a door, a train, Fly or a Captain's trip.
 /// <para>
-/// Kanto's people and items wait for its new game's flags, which the balloon sets and a door or a train doesn't. In Hoenn the player
+/// Kanto's and Johto's people and items wait for their new game's flags, which the balloon sets and a door or a train doesn't. In Hoenn the player
 /// has to move into their house in Littleroot Town. A game that begins there does it in the moving truck and the scenes after it.
 /// Without them both trucks would still stand outside, and both families would be in both houses.
 /// </para>
@@ -41,9 +41,10 @@ internal sealed class FirstArrival
     {
         var map = _game.Location.Map;
         var region = _game.Regions.RegionOf(context, map);
-        if (region == Region.Kanto)
+        if (region is Region.Kanto or Region.Johto)
         {
             _ = _game.Regions.Initialize(context, region); // does nothing the second time
+            StartClock(context);
         }
         else if (region == Region.Hoenn && map != _truck && !_game.IsNowhere(map) && _game.Vars.Get(context, _introState) == NotMovedIn)
         {
@@ -51,14 +52,19 @@ internal sealed class FirstArrival
         }
     }
 
-    private void MoveIn(GuestContext context)
+    // The bedroom clock in Littleroot Town is what starts the game's own: berries, the tide in Shoal Cave and all that changes daily.
+    // Whoever comes to Hoenn later, or never, doesn't set it
+    private void StartClock(GuestContext context)
     {
-        // The bedroom clock, which is set now, is what starts the game's own: berries, the tide in Shoal Cave and all that changes daily
         if (!_game.Flags.Get(context, _game.Flags.IdOf("FLAG_SYS_CLOCK_SET")))
         {
             _game.Functions.Call(context, "InitTimeBasedEvents");
         }
+    }
 
+    private void MoveIn(GuestContext context)
+    {
+        StartClock(context);
         bool isGirl = _game.Layout.Access("SaveBlock2", "playerGender").ReadUInt(_game.SaveBlocks.SaveBlock2) != 0;
         (string own, string rivals) = isGirl ? ("MAYS", "BRENDANS") : ("BRENDANS", "MAYS");
         string[] forTheirHouse =

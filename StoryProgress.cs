@@ -32,8 +32,8 @@ public sealed record StoryProgress(string Region, int Badges, bool IsChampion, I
         {
             return challenge switch
             {
-                ChallengeStage.FirstRegion => texts.ChallengeFirst.Replace("{REGION}", texts.Regions[here].Name, StringComparison.Ordinal),
-                ChallengeStage.LaterRegion => texts.ChallengeLater.Replace("{CITY}", texts.Regions[here].Captain, StringComparison.Ordinal),
+                ChallengeStage.FirstRegion => texts.ChallengeFirst.Replace("{REGION}", texts.Start[here].Name, StringComparison.Ordinal),
+                ChallengeStage.LaterRegion => texts.ChallengeLater.Replace("{CITY}", (texts.Regions.GetValueOrDefault(here) ?? own).Captain, StringComparison.Ordinal),
                 _ => texts.ToBegin.Replace("{TOWN}", own.Town, StringComparison.Ordinal),
             };
         }

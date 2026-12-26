@@ -1,11 +1,12 @@
 {
   "question": "Where will your story begin?",
   "start": {
-    "hoenn": "Start in LITTLEROOT TOWN. You can visit\\nthe other regions later.",
-    "kanto": "Start in PALLET TOWN. You can visit the\\nother regions later."
+    "hoenn": { "name": "HOENN", "text": "Start in LITTLEROOT TOWN. You can visit\\nthe other regions later." },
+    "kanto": { "name": "KANTO", "text": "Start in PALLET TOWN. You can visit the\\nother regions later." },
+    "johto": { "name": "JOHTO", "text": "Start in NEW BARK TOWN." }
   },
-  "kantoBirchYou": "Ah, okay!\\pI get it now!\\p",
-  "kantoBirchReady": "All right, are you ready?\\pYour very own adventure is about\\nto unfold.\\pTake courage, and leap into the\\nworld of POKéMON where dreams,\\ladventure, and friendships await!\\p",
+  "birchYou": "Ah, okay!\\pI get it now!\\p",
+  "birchReady": "All right, are you ready?\\pYour very own adventure is about\\nto unfold.\\pTake courage, and leap into the\\nworld of POKéMON where dreams,\\ladventure, and friendships await!\\p",
   "martClosed": "See PROF. OAK in PALLET TOWN first.",
   "menu": "STORY",
   "notStarted": "NOT STARTED",
