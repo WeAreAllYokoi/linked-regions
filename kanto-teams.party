@@ -1,0 +1,444 @@
+/* Kanto's Gym Leaders as Pokémon Heart & Soul writes them, from src/data/trainers_hns.party of its
+   pokehns-expansion, commit 993f83bc9b. See Credits in README.md. */
+
+=== BROCK brock ===
+
+Golem @ Quick Claw
+Level: 66
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Curse
+- Stone Edge
+- Body Slam
+- Earthquake
+
+Aerodactyl @ Hard Stone
+Level: 66
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Ancient Power
+- Sky Attack
+- Earthquake
+- Fire Fang
+
+Kabutops @ Scope Lens
+Level: 66
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Surf
+- Ancient Power
+- Night Slash
+- Swords Dance
+
+Omastar @ Focus Band
+Level: 66
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Ancient Power
+- Ice Beam
+- Surf
+- Toxic
+
+Relicanth @ Hard Stone
+Level: 66
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Hydro Pump
+- Rock Slide
+- Curse
+- Thunderbolt
+
+Kleavor @ Quick Claw
+Level: 66
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Swords Dance
+- Stone Axe
+- X Scissor
+- Agility
+
+=== MISTY misty ===
+
+Golduck
+Level: 62
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Aqua Tail
+- Psychic
+- Wonder Room
+- Cross Chop
+
+Quagsire @ Quick Claw
+Level: 62
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Muddy Water
+- Amnesia
+- Earthquake
+- Rain Dance
+
+Vaporeon @ Leftovers
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Hydro Pump
+- Ice Beam
+- Acid Armor
+- Shadow Ball
+
+Milotic
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Hydro Pump
+- Ice Beam
+- Rest
+- Sleep Talk
+
+Lapras @ Never Melt Ice
+Level: 62
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Hydro Pump
+- Ice Beam
+- Rain Dance
+- Reflect
+
+Starmie @ Mystic Water
+Level: 63
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Surf
+- Psychic
+- Recover
+- Thunderbolt
+
+=== LT_SURGE ltsurge ===
+
+Electrode @ Focus Band
+Level: 57
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Shock Wave
+- Rain Dance
+- Thunder Wave
+- Explosion
+
+Magnezone
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Thunder
+- Reflect
+- Rain Dance
+- Double Edge
+
+Lanturn @ Leftovers
+Level: 58
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Ion Deluge
+- Hydro Pump
+- Discharge
+- Confuse ray
+
+Manectric
+Level: 58
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Wild Charge
+- Charge
+- Crunch
+- Electric Terrain
+
+Electivire @ Scope Lens
+Level: 59
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Thunderbolt
+- Fire Punch
+- Ice Punch
+- Submission
+
+Raichu @ Magnet
+Level: 60
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Thunder
+- Rain Dance
+- Body Slam
+- Surf
+
+=== ERIKA erika ===
+
+Jumpluff @ Focus Band
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Acrobatics
+- U Turn
+- Sleep Powder
+- Leech Seed
+
+Roserade
+Level: 60
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Synthesis
+- Grass Whistle
+- Toxic
+- Petal Dance
+
+Tangrowth
+Level: 60
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Power Whip
+- Wring Out
+- Grassy Terrain
+- Tickle
+
+Venusaur @ Leftovers
+Level: 61
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Sunny Day
+- Solar Beam
+- Sludge Bomb
+- Sleep Powder
+
+Victreebel @ Poison Barb
+Level: 62
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Sludge Bomb
+- Leaf Blade
+- Swords Dance
+- Sleep Powder
+
+Bellossom @ Miracle Seed
+Level: 62
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Petal Blizzard
+- Quiver Dance
+- Stun Spore
+- Attract
+
+=== KOGA koga-1 ===
+
+Ariados @ Kings Rock
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Megahorn
+- Giga Drain
+- Double Team
+- Toxic
+
+Qwilfish
+Level: 51
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aqua Tail
+- Toxic
+- Protect
+- Poison Jab
+
+Muk @ Leftovers
+Level: 50
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Minimize
+- Fire Blast
+- Gunk Shot
+- Toxic
+
+Venomoth
+Level: 51
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leech Life
+- Psychic
+- Poison Fang
+- Sleep Powder
+
+Crobat @ Bright Powder
+Level: 52
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Double Team
+- Toxic
+- Bite
+- Confuse Ray
+
+=== KOGA koga-2 ===
+
+Tentacruel @ Chesto Berry
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Waterfall
+- Blizzard
+- Sludge Wave
+- Rest
+
+Muk @ Leftovers
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Minimize
+- Fire Blast
+- Gunk Shot
+- Toxic
+
+Swalot
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Swallow
+- Stockpile
+- Amnesia
+- Spit Up
+
+Nidoking @ Quick Claw
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Lovely Kiss
+- Fire Blast
+- Surf
+- Earthquake
+
+Venomoth @ Bright Powder
+Level: 67
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Silver Wind
+- Signal Beam
+- Psychic
+- Supersonic
+
+Crobat @ Leftovers
+Level: 68
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Cross Poison
+- Air Slash
+- Toxic
+- Confuse Ray
+
+=== SABRINA sabrina ===
+
+Mr Mime @ Quick Claw
+Level: 65
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Magical Leaf
+- Psychic
+- Substitute
+- Reflect
+
+Jynx
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Psychic
+- Ice Beam
+- Lovely Kiss
+- Grass Knot
+
+Slowbro @ Chesto Berry
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Rest
+- Sleep Talk
+- Submission
+- Surf
+
+Wobbuffet @ Leftovers
+Level: 64
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Mirror Coat
+- Counter
+- Safeguard
+- Destiny Bond
+
+Espeon
+Level: 65
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Psychic
+- Morning Sun
+- Future Sight
+- Power Gem
+
+Alakazam @ Twisted Spoon
+Level: 66
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Shadow Ball
+- Psychic
+- Recover
+- Calm Mind
+
+=== BLAINE blaine ===
+
+Rapidash @ Quick Claw
+Level: 66
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Bounce
+- Sunny Day
+- Flare Blitz
+- Solar Beam
+
+Magmortar @ Sitrus Berry
+Level: 65
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Thunder Punch
+- Fire Blast
+- Psychic
+- Confuse Ray
+
+Houndoom @ Miracle Seed
+Level: 66
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Fire Blast
+- Sunny Day
+- Thunder Fang
+- Crunch
+
+Magcargo @ Leftovers
+Level: 65
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Flamethrower
+- Recover
+- Amnesia
+- Hypnosis
+
+Torkoal @ White Herb
+Level: 67
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Curse
+- Iron Defense
+- Withdraw
+- Heat Wave
+
+Camerupt @ Charcoal
+Level: 67
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Earth Power
+- Eruption
+- Yawn
+- Amnesia
+
+=== GIOVANNI giovanni ===
+
+Kangaskhan
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dizzy Punch
+- Fire Punch
+- Safeguard
+- Mega Punch
+
+Honchkrow
+Level: 61
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Air Slash
+- Thief
+- Double Team
+
+Nidoqueen
+Level: 61
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Punch
+- Cross Poison
+- Bulldoze
+- Body Slam
+
+Persian
+Level: 61
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Faint Attack
+- Swagger
+- Screech
+- Slash
+
+Ursaluna
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Headlong Rush
+- Sandstorm
+- Play Rough
+- Double Edge
+
+Nidoking
+Level: 62
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunder Punch
+- Earthquake
+- Rock Slide
+- Thrash

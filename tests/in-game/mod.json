@@ -1,0 +1,12 @@
+{
+  "id": "linked-regions-check",
+  "game_id": "emerald-expansion",
+  "display_name": "Linked Regions check",
+  "version": "1.0.0",
+  "authors": ["WeAreAllYokoi"],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Checks Linked Regions in the running game.",
+  "description": "Checks Linked Regions in the running game. For its developers: it changes the save it runs on.",
+  "dependencies": ["emerald-expansion-sdk:^0.2.29", "linked-regions:^1.0.0"],
+  "enabled_by_default": true
+}

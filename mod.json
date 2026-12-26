@@ -1,0 +1,48 @@
+{
+  "id": "linked-regions",
+  "game_id": "emerald-expansion",
+  "display_name": "Linked Regions",
+  "version": "1.0.0",
+  "authors": ["WeAreAllYokoi"],
+  "minimum_recomp_version": "0.1.0",
+  "short_description": "Begin in Hoenn or Kanto, and play both with one team.",
+  "description": "A new game begins in the region of the server a player joins, or in the one they choose. Trainers rise with the badges a player holds in both regions together, Gym Leaders bring stronger teams, and a STORY page in the Start menu says what to do next in each region.",
+  "dependencies": ["emerald-expansion-sdk:^0.2.29"],
+  "enabled_by_default": true,
+  "config_schema": {
+    "options": [
+      {
+        "id": "starting-regions",
+        "name": "Starting regions",
+        "type": "String",
+        "default": "Hoenn, Kanto",
+        "description": "The regions a new game can begin in: Hoenn, Kanto or both. A server that runs one of them begins its new games there, and players are asked only where several are left."
+      },
+      {
+        "id": "trainers-rise-with-badges",
+        "name": "Trainers rise with badges",
+        "type": "Enum",
+        "options": ["yes", "no"],
+        "default": "yes",
+        "description": "Whether trainers rise with the badges a player holds in every region together. Badges from one region only leave that region as it was written."
+      },
+      {
+        "id": "gym-levels",
+        "name": "Gym levels",
+        "type": "String",
+        "default": "15, 20, 24, 29, 34, 38, 44, 48, 51, 52, 52, 53, 53, 54, 54, 55, 55",
+        "description": "The least level for the next Gym Leader's best Pokémon, by the player's badges: the first number is for none. The last is used for every higher total. Nobody goes below the level they were written with."
+      },
+      {
+        "id": "levels-for-each-league",
+        "name": "Levels for each League",
+        "type": "Number",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "default": 6,
+        "description": "Added to those levels for each League the player has won in another region."
+      }
+    ]
+  }
+}

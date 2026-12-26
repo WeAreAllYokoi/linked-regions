@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>linked-regions</AssemblyName>
+    <RootNamespace>EmeraldExpansion.Mods.LinkedRegions</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <ImportDirectoryBuildProps>false</ImportDirectoryBuildProps>
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**" />
+    <Using Include="ADMG101.ModApi" />
+    <Using Include="ADMG101.ModApi.Guest" />
+  </ItemGroup>
+  <!-- For compiling only: the game server provides these. SdkFolder builds against an SDK you built yourself. -->
+  <ItemGroup>
+    <PackageReference Include="ADMG101.ModApi" Version="0.1.30" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="EmeraldExpansion.Sdk" Version="0.2.29" PrivateAssets="all" ExcludeAssets="runtime" Condition="'$(SdkFolder)' == ''" />
+    <Reference Include="EmeraldExpansion.Sdk" HintPath="$(SdkFolder)/EmeraldExpansion.Sdk.dll" Private="false" Condition="'$(SdkFolder)' != ''" />
+  </ItemGroup>
+</Project>
